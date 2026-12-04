@@ -8,4 +8,5 @@
 *.out
 
 # VS Code settings (optional)
-.vscode/
+.vscode/02Number_Analysis_Tool
+02Number_Analysis_Tool
