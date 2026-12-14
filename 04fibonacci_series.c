@@ -36,5 +36,5 @@ int main(void)
     
 }
 /*
-gcc fibonacci_series.c -o fibonacci_series && ./fibonacci_series
+gcc 04fibonacci_series.c -o 04fibonacci_series && ./04fibonacci_series
 */
