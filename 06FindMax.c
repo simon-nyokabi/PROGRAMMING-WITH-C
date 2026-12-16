@@ -11,7 +11,7 @@ int findMax(int numbers[], int size);
 int findMin(int numbers[], int size);
 void displayResults(int minimum, int maximum, int sum, float average);
 int calculateSum(int numbers[], int size);
-float calculateAverage(int sum, int size);
+float calculateAverage(int numbers[], int size);
 
 int main(void)
 {
@@ -40,7 +40,7 @@ int main(void)
     int maximum = findMax(numbers, size);
     int minimum = findMin(numbers, size);
     int sum = calculateSum(numbers, size);
-    float average= calculateAverage(sum, size);
+    float average= calculateAverage(numbers, size);
 
     displayResults(minimum, maximum, sum, average);
 
@@ -89,8 +89,13 @@ int calculateSum(int numbers[], int size)
 }
 
 // Calculating the average
-float calculateAverage(int sum, int size)
+float calculateAverage(int numbers[], int size)
 {
+    int sum =0;
+    for(int i=0; i < size; i++)
+    {
+        sum += numbers[i];
+    }
     float average = (float)sum/size; //I had to typecast sum to avoid truncation
     return average;
 }
