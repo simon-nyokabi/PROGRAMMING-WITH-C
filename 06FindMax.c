@@ -1,6 +1,7 @@
 /*
 The program I wrote below gets a number of elements from the user and also the elements separated
 by space then checks and returns the max and min
+I later added the calculation of sum and average of the array
 For the moment if the user enters invalid inputs the program prints an error message and terminates
 */
 #include <stdio.h>
@@ -8,7 +9,9 @@ For the moment if the user enters invalid inputs the program prints an error mes
 //prototypes
 int findMax(int numbers[], int size);
 int findMin(int numbers[], int size);
-void displayResults(int minimum, int maximum);
+void displayResults(int minimum, int maximum, int sum, float average);
+int calculateSum(int numbers[], int size);
+float calculateAverage(int sum, int size);
 
 int main(void)
 {
@@ -18,7 +21,7 @@ int main(void)
     printf("\nEnter the number of elements: ");
     if(scanf("%d", &size) != 1 || size <= 0)
     {
-        printf("\n Invalid input!! Please enter a number >=0");
+        printf("\n Invalid input!! Please enter a number >0");
         return 1;
     }
     
@@ -36,7 +39,10 @@ int main(void)
     }
     int maximum = findMax(numbers, size);
     int minimum = findMin(numbers, size);
-    displayResults(minimum, maximum);
+    int sum = calculateSum(numbers, size);
+    float average= calculateAverage(sum, size);
+
+    displayResults(minimum, maximum, sum, average);
 
     return 0;
 }
@@ -71,11 +77,31 @@ int findMin(int numbers[], int size)
     return minimum;
 }
 
-//The printinf function
-void displayResults(int minimum, int maximum)
+//Getting the sum fn
+int calculateSum(int numbers[], int size)
 {
-    printf("The maximum is: %d\n", maximum);
-    printf("The minimum is: %d\n", minimum);
+    int sum = 0;
+    for(int i =0 ;i < size; i++)
+    {
+        sum += numbers[i];
+    }
+    return sum;
+}
+
+// Calculating the average
+float calculateAverage(int sum, int size)
+{
+    float average = (float)sum/size; //I had to typecast sum to avoid truncation
+    return average;
+}
+
+//The printing function
+void displayResults(int minimum, int maximum, int sum, float average)
+{
+    printf("The Maximum is: %d\n", maximum);
+    printf("The Minimum is: %d\n", minimum);
+    printf("The Sum is: %d\n", sum);
+    printf("The Average is: %.2f\n", average);
 }
 /*
 gcc 06FindMax.c -o 06FindMax && ./06FindMax
