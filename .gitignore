@@ -1,12 +1,9 @@
-# Compiled executable files
-*.exe
-
-# Object files
-*.o
-
-# Debug files
+# Compiled C executables
 *.out
-
-# VS Code settings (optional)
-.vscode/02Number_Analysis_Tool
+*.exe
+school_number_guessing
+identity_matrix
 02Number_Analysis_Tool
+
+# VS Code settings
+.vscode/
